@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Librerias &#8212; seccion 10</title>
+    <title>Model leakage &#8212; seccion 10</title>
   
   
   
@@ -60,7 +60,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '1_model_leakage_demo';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Librerias" href="2_model_pipeline_cv.html" />
+    <link rel="next" title="Model pipeline" href="2_model_pipeline_cv.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -176,20 +176,12 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1 current active">
                 <a class="reference internal" href="#">
-                    Librerias
+                    Model leakage
                 </a>
             </li>
         </ul>
         <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="2_model_pipeline_cv.html">Librerias</a></li>
-
-
-
-
-
-
-
-
+<li class="toctree-l1"><a class="reference internal" href="2_model_pipeline_cv.html">Model pipeline</a></li>
 </ul>
 
     </div>
@@ -375,7 +367,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Librerias</h1>
+    <h1>Model leakage</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -385,30 +377,29 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Librerias</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones">Funciones</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">Analisis Exploratorio de datos</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado">Analisis Univariado</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-numericas">Analisis Univariado numericas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-categoricas">Analisis univariado categoricas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-numericas">Analisis Bivariado de Numericas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-categoricas">Analisis Bivariado de Categoricas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias">Librerias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones">Funciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">Analisis Exploratorio de datos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado">Analisis Univariado</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-numericas">Analisis Univariado numericas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-categoricas">Analisis univariado categoricas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-numericas">Analisis Bivariado de Numericas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-categoricas">Analisis Bivariado de Categoricas</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocesamiento">Preprocesamiento</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#split-de-los-datos">Split de los datos</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-pipelines">Creacion de Pipelines</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocesamiento">Preprocesamiento</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#split-de-los-datos">Split de los datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-pipelines">Creacion de Pipelines</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-gridsearch">Modelos con Gridsearch</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-leakage">Modelos con leakage</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-sin-leakage">Modelos sin leakage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-gridsearch">Modelos con Gridsearch</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-leakage">Modelos con leakage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-sin-leakage">Modelos sin leakage</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-de-metricas">Comparacion de Metricas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-de-metricas">Comparacion de Metricas</a></li>
 </ul>
-
             </nav>
         </div>
     </div>
@@ -419,8 +410,10 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="librerias">
-<h1>Librerias<a class="headerlink" href="#librerias" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="model-leakage">
+<h1>Model leakage<a class="headerlink" href="#model-leakage" title="Link to this heading">#</a></h1>
+<section id="librerias">
+<h2>Librerias<a class="headerlink" href="#librerias" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -448,8 +441,8 @@ document.write(`
 </div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="cargado-de-datos">
-<h1>Cargado de datos<a class="headerlink" href="#cargado-de-datos" title="Link to this heading">#</a></h1>
+<section id="cargado-de-datos">
+<h2>Cargado de datos<a class="headerlink" href="#cargado-de-datos" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;C:\Documentos\heart-desease-mlops\data\heart.csv&quot;</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -577,8 +570,8 @@ document.write(`
 </div></div></div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="funciones">
-<h1>Funciones<a class="headerlink" href="#funciones" title="Link to this heading">#</a></h1>
+<section id="funciones">
+<h2>Funciones<a class="headerlink" href="#funciones" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">Summary</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sheet</span><span class="p">):</span>
@@ -900,8 +893,8 @@ document.write(`
 </div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="analisis-exploratorio-de-datos">
-<h1>Analisis Exploratorio de datos<a class="headerlink" href="#analisis-exploratorio-de-datos" title="Link to this heading">#</a></h1>
+<section id="analisis-exploratorio-de-datos">
+<h2>Analisis Exploratorio de datos<a class="headerlink" href="#analisis-exploratorio-de-datos" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Summary</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s1">&#39;df&#39;</span><span class="p">)</span>
@@ -1094,10 +1087,10 @@ memory usage: 86.2+ KB
 </div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="analisis-univariado">
-<h1>Analisis Univariado<a class="headerlink" href="#analisis-univariado" title="Link to this heading">#</a></h1>
+<section id="analisis-univariado">
+<h2>Analisis Univariado<a class="headerlink" href="#analisis-univariado" title="Link to this heading">#</a></h2>
 <section id="analisis-univariado-numericas">
-<h2>Analisis Univariado numericas<a class="headerlink" href="#analisis-univariado-numericas" title="Link to this heading">#</a></h2>
+<h3>Analisis Univariado numericas<a class="headerlink" href="#analisis-univariado-numericas" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
@@ -1262,7 +1255,7 @@ memory usage: 86.2+ KB
 </div>
 </section>
 <section id="analisis-univariado-categoricas">
-<h2>Analisis univariado categoricas<a class="headerlink" href="#analisis-univariado-categoricas" title="Link to this heading">#</a></h2>
+<h3>Analisis univariado categoricas<a class="headerlink" href="#analisis-univariado-categoricas" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">categoricas</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Sex&quot;</span><span class="p">,</span><span class="s2">&quot;ChestPainType&quot;</span><span class="p">,</span><span class="s2">&quot;RestingECG&quot;</span><span class="p">,</span><span class="s2">&quot;ExerciseAngina&quot;</span><span class="p">,</span><span class="s2">&quot;ST_Slope&quot;</span><span class="p">]</span>
@@ -1317,7 +1310,7 @@ Name: count, dtype: int64
 <p>Podemos observar que no hay un desbalance tan severo entre las clases por lo que no debemos realizar algun tipo de balanceo despues durante el preprocesamiento</p>
 </section>
 <section id="analisis-bivariado-de-numericas">
-<h2>Analisis Bivariado de Numericas<a class="headerlink" href="#analisis-bivariado-de-numericas" title="Link to this heading">#</a></h2>
+<h3>Analisis Bivariado de Numericas<a class="headerlink" href="#analisis-bivariado-de-numericas" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">analisis_bivariado_numericas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">target</span><span class="o">=</span><span class="s1">&#39;HeartDisease&#39;</span><span class="p">)</span>
@@ -1374,7 +1367,7 @@ Name: count, dtype: int64
 <p>Podemos observar que tienen bajas correlaciones las variables numericas entre si</p>
 </section>
 <section id="analisis-bivariado-de-categoricas">
-<h2>Analisis Bivariado de Categoricas<a class="headerlink" href="#analisis-bivariado-de-categoricas" title="Link to this heading">#</a></h2>
+<h3>Analisis Bivariado de Categoricas<a class="headerlink" href="#analisis-bivariado-de-categoricas" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">analisis_bivariado_categoricas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">target</span><span class="o">=</span><span class="s1">&#39;HeartDisease&#39;</span><span class="p">)</span>
@@ -1505,8 +1498,8 @@ HeartDisease       0.000000
 <p>Podemos observar que Cholesterol tiene un gran numero de faltantes por lo que se tendra en cuenta par el preprocesamiento</p>
 </section>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="preprocesamiento">
-<h1>Preprocesamiento<a class="headerlink" href="#preprocesamiento" title="Link to this heading">#</a></h1>
+<section id="preprocesamiento">
+<h2>Preprocesamiento<a class="headerlink" href="#preprocesamiento" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;HeartDisease&#39;</span><span class="p">])</span>
@@ -1524,7 +1517,7 @@ HeartDisease       0.000000
 </div>
 </div>
 <section id="split-de-los-datos">
-<h2>Split de los datos<a class="headerlink" href="#split-de-los-datos" title="Link to this heading">#</a></h2>
+<h3>Split de los datos<a class="headerlink" href="#split-de-los-datos" title="Link to this heading">#</a></h3>
 <p>Version con leakage</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1588,7 +1581,7 @@ HeartDisease       0.000000
 </div>
 </section>
 <section id="creacion-de-pipelines">
-<h2>Creacion de Pipelines<a class="headerlink" href="#creacion-de-pipelines" title="Link to this heading">#</a></h2>
+<h3>Creacion de Pipelines<a class="headerlink" href="#creacion-de-pipelines" title="Link to this heading">#</a></h3>
 <p>Se crean los pipelines para variables numericas y categoricas</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1793,10 +1786,10 @@ HeartDisease       0.000000
 </div>
 </section>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="modelos-con-gridsearch">
-<h1>Modelos con Gridsearch<a class="headerlink" href="#modelos-con-gridsearch" title="Link to this heading">#</a></h1>
+<section id="modelos-con-gridsearch">
+<h2>Modelos con Gridsearch<a class="headerlink" href="#modelos-con-gridsearch" title="Link to this heading">#</a></h2>
 <section id="modelos-con-leakage">
-<h2>Modelos con leakage<a class="headerlink" href="#modelos-con-leakage" title="Link to this heading">#</a></h2>
+<h3>Modelos con leakage<a class="headerlink" href="#modelos-con-leakage" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_grid_lrlk</span> <span class="o">=</span> <span class="p">{</span>
@@ -2135,7 +2128,7 @@ Best XGBoosting CV score: 0.9343305986900514
 </div>
 </section>
 <section id="modelos-sin-leakage">
-<h2>Modelos sin leakage<a class="headerlink" href="#modelos-sin-leakage" title="Link to this heading">#</a></h2>
+<h3>Modelos sin leakage<a class="headerlink" href="#modelos-sin-leakage" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_grid_lr</span> <span class="o">=</span> <span class="p">{</span>
@@ -2488,8 +2481,8 @@ Best XGBoost CV score: 0.9291177983539095
 </div>
 </section>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="comparacion-de-metricas">
-<h1>Comparacion de Metricas<a class="headerlink" href="#comparacion-de-metricas" title="Link to this heading">#</a></h1>
+<section id="comparacion-de-metricas">
+<h2>Comparacion de Metricas<a class="headerlink" href="#comparacion-de-metricas" title="Link to this heading">#</a></h2>
 <p>Realizamos una tabla comparativa entre las metricas de accuracy y AUC de cada modelo</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -2868,6 +2861,7 @@ Best XGBoost CV score: 0.9291177983539095
 </div></div></div>
 </div>
 <p>Podemos observar que los scores de la mayoria de modelos se inflan de manera artificial si introducimos data leakage, lo que nos da valores irreales en nuestros scores por lo que es importante tener en cuenta el manejo de data leakage a la hora de trabajar con estos modelos</p>
+</section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -2907,7 +2901,7 @@ Best XGBoost CV score: 0.9291177983539095
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Librerias</p>
+        <p class="prev-next-title">Model pipeline</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -2927,30 +2921,29 @@ Best XGBoost CV score: 0.9291177983539095
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Librerias</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones">Funciones</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">Analisis Exploratorio de datos</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado">Analisis Univariado</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-numericas">Analisis Univariado numericas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-categoricas">Analisis univariado categoricas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-numericas">Analisis Bivariado de Numericas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-categoricas">Analisis Bivariado de Categoricas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias">Librerias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones">Funciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">Analisis Exploratorio de datos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado">Analisis Univariado</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-numericas">Analisis Univariado numericas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado-categoricas">Analisis univariado categoricas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-numericas">Analisis Bivariado de Numericas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-de-categoricas">Analisis Bivariado de Categoricas</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocesamiento">Preprocesamiento</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#split-de-los-datos">Split de los datos</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-pipelines">Creacion de Pipelines</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocesamiento">Preprocesamiento</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#split-de-los-datos">Split de los datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-pipelines">Creacion de Pipelines</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-gridsearch">Modelos con Gridsearch</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-leakage">Modelos con leakage</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-sin-leakage">Modelos sin leakage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-gridsearch">Modelos con Gridsearch</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-con-leakage">Modelos con leakage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-sin-leakage">Modelos sin leakage</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-de-metricas">Comparacion de Metricas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-de-metricas">Comparacion de Metricas</a></li>
 </ul>
-
   </nav></div>
 
 </div></div>
